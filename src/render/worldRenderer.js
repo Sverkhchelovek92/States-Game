@@ -188,11 +188,17 @@ function drawAvailableMoves(ctx) {
     const worldY = move.y * world.tileSize
 
     for (const offset of [-1, 0, 1]) {
-      const screenX = worldX + offset * mapPixelWidth - camera.x
+      const position = getScreenPosition(
+        worldX + offset * mapPixelWidth,
+        worldY,
+      )
 
-      const screenY = worldY - camera.y
-
-      ctx.fillRect(screenX, screenY, world.tileSize, world.tileSize)
+      ctx.fillRect(
+        position.x,
+        position.y,
+        world.tileSize * camera.zoom,
+        world.tileSize * camera.zoom,
+      )
     }
   }
 
@@ -215,11 +221,17 @@ function drawPath(ctx) {
     const worldY = tile.y * world.tileSize
 
     for (const offset of [-1, 0, 1]) {
-      const screenX = worldX + offset * mapPixelWidth - camera.x
+      const position = getScreenPosition(
+        worldX + offset * mapPixelWidth,
+        worldY,
+      )
 
-      const screenY = worldY - camera.y
-
-      ctx.fillRect(screenX, screenY, world.tileSize, world.tileSize)
+      ctx.fillRect(
+        position.x,
+        position.y,
+        world.tileSize * camera.zoom,
+        world.tileSize * camera.zoom,
+      )
     }
   }
 
