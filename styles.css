@@ -116,7 +116,7 @@ canvas {
 .production-tooltip {
   position: absolute;
 
-  left: 100%;
+  right: 100%;
   top: 50%;
 
   transform: translateY(-50%);
