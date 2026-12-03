@@ -24,14 +24,6 @@ export function showCityPanel() {
   cityHealth.textContent = `${city.health} / ${city.maxHealth}`
   cityOwner.textContent = city.owner
 
-  // const item = PRODUCTION_ITEMS[city.productionItem]
-
-  // productionItem.textContent = item?.name || 'None'
-
-  // productionProgress.textContent = item
-  //   ? `${city.productionProgress} / ${item.cost}`
-  //   : '0 / 0'
-
   renderProductionList(city)
 
   panel.classList.remove('hidden')
@@ -90,6 +82,12 @@ function createProductionItem(city, itemType, item) {
   if (city.productionItem === itemType) {
     button.classList.add('active')
   }
+
+  const tooltip = document.createElement('div')
+  tooltip.className = 'production-tooltip'
+  tooltip.textContent = item.description
+
+  button.appendChild(tooltip)
 
   button.addEventListener('click', () => {
     startCityProduction(city, itemType)
