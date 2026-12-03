@@ -518,3 +518,15 @@ function isSameCityTile(x, y, cityId) {
 
   return world.tiles[y][wrappedX].owner === cityId
 }
+
+// Yield Lens
+
+let yieldLensEnabled = false
+
+export function toggleYieldLens() {
+  yieldLensEnabled = !yieldLensEnabled
+}
+
+export function isYieldLensEnabled() {
+  return yieldLensEnabled
+}
