@@ -25,6 +25,8 @@ export function renderWorld(ctx) {
   drawHover(ctx)
   drawSelection(ctx)
 
+  drawYieldLens(ctx)
+
   drawUnits(ctx)
   drawCities(ctx)
   drawCityTerritories(ctx)
@@ -529,4 +531,50 @@ export function toggleYieldLens() {
 
 export function isYieldLensEnabled() {
   return yieldLensEnabled
+}
+
+function drawYieldLens(ctx) {
+  if (!yieldLensEnabled) {
+    return
+  }
+
+  ctx.save()
+
+  ctx.font = `${Math.max(9, 10 * camera.zoom)}px Arial`
+  ctx.textAlign = 'center'
+  ctx.textBaseline = 'top'
+
+  for (let y = 0; y < world.height; y++) {
+    for (let x = 0; x < world.width; x++) {
+      const tile = world.tiles[y][x]
+      const terrain = TERRAIN_TYPES[tile.terrain]
+
+      if (!terrain) {
+        continue
+      }
+
+      const food = terrain.food ?? 0
+      const production = terrain.production ?? 0
+      const gold = terrain.gold ?? 0
+
+      if (food === 0 && production === 0 && gold === 0) {
+        continue
+      }
+
+      const worldX = x * world.tileSize
+      const worldY = y * world.tileSize
+
+      const position = getScreenPosition(worldX, worldY)
+
+      ctx.fillStyle = 'white'
+
+      ctx.fillText(
+        `${food} / ${production} / ${gold}`,
+        position.x + (world.tileSize * camera.zoom) / 2,
+        position.y + 2,
+      )
+    }
+  }
+
+  ctx.restore()
 }
