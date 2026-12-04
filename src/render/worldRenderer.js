@@ -11,6 +11,7 @@ import { movementState } from '../units/unitMovement.js'
 import { isTileVisible } from '../world/visibility.js'
 import { getCityTerritory } from '../cities/cityTerritory.js'
 import { getCityWorkedTiles } from '../cities/cityGrowth.js'
+import { isYieldLensEnabled } from '../ui/yieldLens.js'
 
 export function renderWorld(ctx) {
   drawTiles(ctx)
@@ -523,18 +524,8 @@ function isSameCityTile(x, y, cityId) {
 
 // Yield Lens
 
-let yieldLensEnabled = false
-
-export function toggleYieldLens() {
-  yieldLensEnabled = !yieldLensEnabled
-}
-
-export function isYieldLensEnabled() {
-  return yieldLensEnabled
-}
-
 function drawYieldLens(ctx) {
-  if (!yieldLensEnabled) {
+  if (!isYieldLensEnabled()) {
     return
   }
 

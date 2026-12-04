@@ -13,3 +13,5 @@ export function toggleYieldLens() {
 export function isYieldLensEnabled() {
   return enabled
 }
+
+button.addEventListener('click', toggleYieldLens)
