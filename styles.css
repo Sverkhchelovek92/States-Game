@@ -145,3 +145,29 @@ canvas {
   opacity: 1;
   visibility: visible;
 }
+
+#game-controls {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+
+  z-index: 1000;
+}
+
+#yield-lens-button {
+  padding: 6px 12px;
+
+  border: 1px solid #777;
+  background: #222;
+  color: white;
+
+  cursor: pointer;
+}
+
+#yield-lens-button:hover {
+  background: #444;
+}
+
+#yield-lens-button.active {
+  background: #555;
+}
