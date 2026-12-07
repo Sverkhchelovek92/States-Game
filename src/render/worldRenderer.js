@@ -531,9 +531,13 @@ function drawYieldLens(ctx) {
 
   ctx.save()
 
+  const tileSize = world.tileSize * camera.zoom
+  const panelHeight = Math.max(12, 14 * camera.zoom)
+  const mapPixelWidth = world.getPixelWidth()
+
   ctx.font = `${Math.max(9, 10 * camera.zoom)}px Arial`
   ctx.textAlign = 'center'
-  ctx.textBaseline = 'top'
+  ctx.textBaseline = 'middle'
 
   for (let y = 0; y < world.height; y++) {
     for (let x = 0; x < world.width; x++) {
@@ -557,13 +561,41 @@ function drawYieldLens(ctx) {
 
       const position = getScreenPosition(worldX, worldY)
 
-      ctx.fillStyle = 'white'
+      const columnWidth = tileSize / 3
 
-      ctx.fillText(
-        `${food} / ${production} / ${gold}`,
-        position.x + (world.tileSize * camera.zoom) / 2,
-        position.y + 2,
-      )
+      for (const offset of [
+        -mapPixelWidth * camera.zoom,
+        0,
+        mapPixelWidth * camera.zoom,
+      ]) {
+        const drawX = position.x + offset
+
+        // Background
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.65)'
+
+        ctx.fillRect(drawX, position.y, tileSize, panelHeight)
+
+        // Yields
+        ctx.fillStyle = 'white'
+
+        ctx.fillText(
+          food,
+          drawX + columnWidth * 0.5,
+          position.y + panelHeight / 2,
+        )
+
+        ctx.fillText(
+          production,
+          drawX + columnWidth * 1.5,
+          position.y + panelHeight / 2,
+        )
+
+        ctx.fillText(
+          gold,
+          drawX + columnWidth * 2.5,
+          position.y + panelHeight / 2,
+        )
+      }
     }
   }
 
