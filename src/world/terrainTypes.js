@@ -13,6 +13,8 @@ export const TERRAIN_TYPES = {
     production: 0,
 
     gold: 0,
+
+    knowledge: 0,
   },
 
   forest: {
@@ -29,6 +31,8 @@ export const TERRAIN_TYPES = {
     production: 2,
 
     gold: 0,
+
+    knowledge: 0,
   },
 
   water: {
@@ -45,6 +49,8 @@ export const TERRAIN_TYPES = {
     production: 0,
 
     gold: 0,
+
+    knowledge: 0,
   },
 
   snow: {
@@ -61,6 +67,8 @@ export const TERRAIN_TYPES = {
     production: 0,
 
     gold: 0,
+
+    knowledge: 0,
   },
 
   tundra: {
@@ -75,6 +83,8 @@ export const TERRAIN_TYPES = {
     production: 1,
 
     gold: 0,
+
+    knowledge: 0,
   },
 
   desert: {
@@ -89,5 +99,7 @@ export const TERRAIN_TYPES = {
     production: 0,
 
     gold: 0,
+
+    knowledge: 0,
   },
 }
