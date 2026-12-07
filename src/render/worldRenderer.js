@@ -551,8 +551,9 @@ function drawYieldLens(ctx) {
       const food = terrain.food ?? 0
       const production = terrain.production ?? 0
       const gold = terrain.gold ?? 0
+      const knowledge = terrain.knowledge ?? 0
 
-      if (food === 0 && production === 0 && gold === 0) {
+      if (food === 0 && production === 0 && gold === 0 && knowledge === 0) {
         continue
       }
 
@@ -561,7 +562,7 @@ function drawYieldLens(ctx) {
 
       const position = getScreenPosition(worldX, worldY)
 
-      const columnWidth = tileSize / 3
+      const columnWidth = tileSize / 4
 
       for (const offset of [
         -mapPixelWidth * camera.zoom,
@@ -593,6 +594,12 @@ function drawYieldLens(ctx) {
         ctx.fillText(
           gold,
           drawX + columnWidth * 2.5,
+          position.y + panelHeight / 2,
+        )
+
+        ctx.fillText(
+          knowledge,
+          drawX + columnWidth * 3.5,
           position.y + panelHeight / 2,
         )
       }
