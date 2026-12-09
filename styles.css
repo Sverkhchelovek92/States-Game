@@ -176,4 +176,40 @@ canvas {
   width: 120px;
   margin-left: 8px;
   vertical-align: middle;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Track */
+#zoom-slider::-webkit-slider-runnable-track {
+  height: 6px;
+  background: #222;
+  border: 1px solid #666;
+}
+
+/* Thumb */
+#zoom-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 18px;
+  margin-top: -7px;
+  background: #fff;
+  border: 1px solid #111;
+  border-radius: 0;
+}
+
+/* Firefox */
+#zoom-slider::-moz-range-track {
+  height: 6px;
+  background: #222;
+  border: 1px solid #666;
+}
+
+#zoom-slider::-moz-range-thumb {
+  width: 12px;
+  height: 18px;
+  background: #fff;
+  border: 1px solid #111;
+  border-radius: 0;
 }
