@@ -171,3 +171,9 @@ canvas {
 #yield-lens-button.active {
   background: #555;
 }
+
+#zoom-slider {
+  width: 120px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
