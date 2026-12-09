@@ -22,6 +22,7 @@ import {
 import { showCityPanel, hideCityPanel } from './cities/cityPanel.js'
 import { toggleCityWorkedTile } from './cities/cityGrowth.js'
 import './ui/yieldLens.js'
+import './ui/zoomControl.js'
 
 const PLAYER_ID = 1
 
