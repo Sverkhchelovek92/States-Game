@@ -28,6 +28,13 @@ export function showCityPanel() {
   cityHealth.textContent = `${city.health} / ${city.maxHealth}`
   cityOwner.textContent = city.owner
 
+  const food = getCityFood(city)
+  const foodConsumption = getCityFoodConsumption(city)
+  const production = getCityProduction(city)
+
+  cityFood.textContent = `${food} / ${foodConsumption}`
+  cityProduction.textContent = production
+
   renderProductionList(city)
 
   panel.classList.remove('hidden')
