@@ -29,6 +29,16 @@ export function showCityPanel() {
   panel.classList.remove('hidden')
 }
 
+export function refreshCityPanel() {
+  const city = citySelection.city
+
+  if (!city) {
+    return
+  }
+
+  showCityPanel()
+}
+
 export function hideCityPanel() {
   panel.classList.add('hidden')
 }
