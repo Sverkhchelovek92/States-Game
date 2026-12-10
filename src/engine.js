@@ -19,7 +19,11 @@ import {
   selectCityUnderCursor,
   clearCitySelection,
 } from './cities/citySelection.js'
-import { showCityPanel, hideCityPanel } from './cities/cityPanel.js'
+import {
+  showCityPanel,
+  hideCityPanel,
+  refreshCityPanel,
+} from './cities/cityPanel.js'
 import { toggleCityWorkedTile } from './cities/cityGrowth.js'
 import './ui/yieldLens.js'
 import './ui/zoomControl.js'
@@ -99,6 +103,8 @@ export const engine = {
 
       if (camera.mode === 'city' && citySelection.city) {
         toggleCityWorkedTile(citySelection.city, hover.tileX, hover.tileY)
+
+        refreshCityPanel()
 
         return
       }
