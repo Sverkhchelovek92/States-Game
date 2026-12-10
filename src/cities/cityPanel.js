@@ -1,6 +1,7 @@
 import { citySelection } from './citySelection.js'
 import { startCityProduction, getCityProduction } from './cityProduction.js'
 import { PRODUCTION_ITEMS } from './productionItems.js'
+import { getCityFood, getCityFoodConsumption } from './cityGrowth.js'
 
 const panel = document.getElementById('city-panel')
 const cityName = document.getElementById('city-name')
@@ -11,6 +12,9 @@ const closeButton = document.getElementById('city-close')
 // const productionItem = document.getElementById('city-production-item')
 // const productionProgress = document.getElementById('city-production-progress')
 const productionList = document.getElementById('production-list')
+
+const cityFood = document.getElementById('city-food')
+const cityProduction = document.getElementById('city-production')
 
 export function showCityPanel() {
   const city = citySelection.city
