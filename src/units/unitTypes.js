@@ -14,6 +14,21 @@ export const UNIT_TYPES = {
     maxHealth: 20,
   },
 
+  worker: {
+    name: 'Worker',
+
+    color: '#7f8c8d',
+
+    movement: 2,
+    vision: 2,
+
+    attack: 0,
+    defense: 1,
+    attackRange: 0,
+
+    maxHealth: 20,
+  },
+
   warrior: {
     name: 'Warrior',
 

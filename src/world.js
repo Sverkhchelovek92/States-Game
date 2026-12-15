@@ -137,6 +137,8 @@ export const world = {
           owner: null,
 
           resource: null,
+
+          improvement: null,
         })
       }
 
