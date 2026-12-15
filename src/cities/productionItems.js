@@ -15,4 +15,11 @@ export const PRODUCTION_ITEMS = {
 
     description: 'Used to found new cities and expand your territory.',
   },
+
+  worker: {
+    name: 'Worker',
+    type: 'unit',
+    cost: 30,
+    description: 'Used to improve tiles and increase their yields.',
+  },
 }
