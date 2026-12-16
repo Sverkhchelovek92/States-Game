@@ -25,3 +25,15 @@ export function canBuildFarm(worker) {
 
   return tile.terrain === 'grass'
 }
+
+export function buildFarm(worker) {
+  if (!canBuildFarm(worker)) {
+    return false
+  }
+
+  const tile = world.tiles[worker.y][worker.x]
+
+  tile.improvement = 'farm'
+
+  return true
+}
