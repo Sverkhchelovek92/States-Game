@@ -33,7 +33,14 @@ export function showCityPanel() {
   const production = getCityProduction(city)
 
   cityFood.textContent = `${food} / ${foodConsumption}`
-  cityProduction.textContent = production
+
+  if (city.productionItem) {
+    const item = PRODUCTION_ITEMS[city.productionItem]
+
+    cityProduction.textContent = `${item.name} — ${city.productionProgress} / ${item.cost} (+${production})`
+  } else {
+    cityProduction.textContent = `Nothing (+${production})`
+  }
 
   renderProductionList(city)
 
