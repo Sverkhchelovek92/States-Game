@@ -8,6 +8,7 @@ import { hover } from './input/hover.js'
 import { getUnitAt } from './units/unitUtils.js'
 import { unitSelection, selectUnitUnderCursor } from './units/unitSelection.js'
 import { moveSelectedUnit } from './units/unitActions.js'
+import { buildFarm } from './units/workerActions.js'
 import { clearSelection } from './input/selection.js'
 import { clearUnitSelection } from './units/unitSelection.js'
 import { endTurn } from './game/turnSystem.js'
@@ -139,6 +140,9 @@ export const engine = {
       }
       if (event.code === 'KeyB') {
         foundCity()
+      }
+      if (event.code === 'KeyF') {
+        buildFarm(unitSelection.unit)
       }
       if (event.code === 'Escape') {
         hideCityPanel()
