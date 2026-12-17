@@ -15,6 +15,7 @@ import { isYieldLensEnabled } from '../ui/yieldLens.js'
 
 export function renderWorld(ctx) {
   drawTiles(ctx)
+  drawImprovements(ctx)
 
   drawElevation(ctx)
 
@@ -74,6 +75,59 @@ function drawTiles(ctx) {
       }
     }
   }
+}
+
+function drawImprovements(ctx) {
+  const mapPixelWidth = world.getPixelWidth()
+
+  ctx.save()
+
+  for (let y = 0; y < world.height; y++) {
+    for (let x = 0; x < world.width; x++) {
+      const tile = world.tiles[y][x]
+
+      if (tile.improvement !== 'farm') {
+        continue
+      }
+
+      const worldX = x * world.tileSize
+      const worldY = y * world.tileSize
+      const tileSize = world.tileSize * camera.zoom
+
+      for (const offset of [-1, 0, 1]) {
+        const position = getScreenPosition(
+          worldX + offset * mapPixelWidth,
+          worldY,
+        )
+
+        ctx.save()
+
+        ctx.beginPath()
+        ctx.rect(position.x, position.y, tileSize, tileSize)
+        ctx.clip()
+
+        ctx.strokeStyle = 'rgba(80, 50, 20, 0.7)'
+        ctx.lineWidth = 2 * camera.zoom
+
+        const spacing = 10 * camera.zoom
+
+        for (
+          let lineX = position.x - tileSize;
+          lineX < position.x + tileSize * 2;
+          lineX += spacing
+        ) {
+          ctx.beginPath()
+          ctx.moveTo(lineX, position.y)
+          ctx.lineTo(lineX + tileSize, position.y + tileSize)
+          ctx.stroke()
+        }
+
+        ctx.restore()
+      }
+    }
+  }
+
+  ctx.restore()
 }
 
 function worldToScreen(worldX, worldY) {
