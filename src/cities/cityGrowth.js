@@ -91,6 +91,10 @@ export function getCityFood(city) {
     if (!terrain) continue
 
     food += terrain.food
+
+    if (tile.improvement === 'farm') {
+      food += 1
+    }
   }
 
   return food
