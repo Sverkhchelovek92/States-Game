@@ -602,10 +602,14 @@ function drawYieldLens(ctx) {
         continue
       }
 
-      const food = terrain.food ?? 0
+      let food = terrain.food ?? 0
       const production = terrain.production ?? 0
       const gold = terrain.gold ?? 0
       const knowledge = terrain.knowledge ?? 0
+
+      if (tile.improvement === 'farm') {
+        food += 1
+      }
 
       if (food === 0 && production === 0 && gold === 0 && knowledge === 0) {
         continue
