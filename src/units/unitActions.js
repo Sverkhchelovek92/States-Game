@@ -14,6 +14,10 @@ export function moveSelectedUnit() {
     return
   }
 
+  if (unit.building) {
+    return
+  }
+
   if (unit.movement <= 0) {
     return
   }
