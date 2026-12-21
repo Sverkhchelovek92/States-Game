@@ -35,6 +35,8 @@ export function buildFarm(worker) {
     type: 'farm',
     progress: 0,
     cost: 3,
+    x: worker.x,
+    y: worker.y,
   }
 
   console.log(
@@ -46,6 +48,10 @@ export function buildFarm(worker) {
 
 export function processWorkerConstruction(worker) {
   if (!worker.building) {
+    return
+  }
+
+  if (worker.x !== worker.building.x || worker.y !== worker.building.y) {
     return
   }
 
