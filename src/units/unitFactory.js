@@ -30,5 +30,7 @@ export function createUnit(type, x, y, owner) {
 
     health: unitType.maxHealth,
     maxHealth: unitType.maxHealth,
+
+    building: null,
   }
 }

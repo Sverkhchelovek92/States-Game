@@ -31,9 +31,47 @@ export function buildFarm(worker) {
     return false
   }
 
-  const tile = world.tiles[worker.y][worker.x]
+  worker.building = {
+    type: 'farm',
+    progress: 0,
+    cost: 3,
+  }
 
-  tile.improvement = 'farm'
+  console.log(
+    `Worker started building a farm (${worker.building.progress} / ${worker.building.cost})`,
+  )
 
   return true
+}
+
+export function processWorkerConstruction(worker) {
+  if (!worker.building) {
+    return
+  }
+
+  worker.building.progress += 1
+
+  console.log(
+    `Worker building ${worker.building.type}: ` +
+      `${worker.building.progress} / ${worker.building.cost}`,
+  )
+
+  if (worker.building.progress < worker.building.cost) {
+    return
+  }
+
+  const tile = world.tiles[worker.y]?.[worker.x]
+
+  if (!tile) {
+    worker.building = null
+    return
+  }
+
+  if (worker.building.type === 'farm') {
+    tile.improvement = 'farm'
+  }
+
+  console.log(`Worker completed ${worker.building.type}`)
+
+  worker.building = null
 }
