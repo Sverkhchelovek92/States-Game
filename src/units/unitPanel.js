@@ -1,0 +1,44 @@
+import { unitSelection } from './unitSelection.js'
+
+const panel = document.getElementById('unit-panel')
+
+const unitName = document.getElementById('unit-name')
+const unitMovement = document.getElementById('unit-movement')
+const unitHealth = document.getElementById('unit-health')
+
+const unitBuilding = document.getElementById('unit-building')
+const unitBuildingName = document.getElementById('unit-building-name')
+const unitBuildingProgress = document.getElementById('unit-building-progress')
+const unitBuildingStatus = document.getElementById('unit-building-status')
+
+export function showUnitPanel() {
+  const unit = unitSelection.unit
+
+  if (!unit) {
+    return
+  }
+
+  unitName.textContent = unit.type
+  unitMovement.textContent = `${unit.movement} / ${unit.maxMovement}`
+
+  unitHealth.textContent = `${unit.health} / ${unit.maxHealth}`
+
+  if (unit.building) {
+    unitBuilding.classList.remove('hidden')
+
+    unitBuildingName.textContent = unit.building.type
+    unitBuildingProgress.textContent = `${unit.building.progress} / ${unit.building.cost}`
+
+    const isPaused = unit.x !== unit.building.x || unit.y !== unit.building.y
+
+    unitBuildingStatus.textContent = isPaused ? 'Paused' : 'Building'
+  } else {
+    unitBuilding.classList.add('hidden')
+  }
+
+  panel.classList.remove('hidden')
+}
+
+export function hideUnitPanel() {
+  panel.classList.add('hidden')
+}
