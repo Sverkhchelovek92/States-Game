@@ -33,6 +33,24 @@
         <div class="production-list" id="production-list"></div>
       </div>
     </div>
+    <div id="unit-panel" class="unit-panel hidden">
+      <div class="unit-panel-header">
+        <span id="unit-name">Unit</span>
+      </div>
+
+      <div class="unit-panel-content">
+        <div>Movement: <span id="unit-movement">0 / 0</span></div>
+        <div>Health: <span id="unit-health">0 / 0</span></div>
+
+        <div id="unit-building" class="unit-building hidden">
+          <div>Building: <span id="unit-building-name">Farm</span></div>
+          <div>Progress: <span id="unit-building-progress">0 / 0</span></div>
+          <div>Status: <span id="unit-building-status">Building</span></div>
+        </div>
+
+        <button id="unit-actions-button">Actions</button>
+      </div>
+    </div>
     <script type="module" src="./main.js"></script>
   </body>
 </html>
