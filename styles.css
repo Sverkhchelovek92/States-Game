@@ -213,3 +213,59 @@ canvas {
   border: 1px solid #111;
   border-radius: 0;
 }
+
+.unit-panel {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 220px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #fff;
+  font-family: monospace;
+  font-size: 14px;
+  z-index: 100;
+}
+
+.unit-panel.hidden {
+  display: none;
+}
+
+.unit-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid #fff;
+  font-weight: bold;
+}
+
+.unit-panel-content {
+  padding: 10px;
+}
+
+.unit-panel-content > div {
+  margin-bottom: 6px;
+}
+
+.unit-building {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #555;
+}
+
+#unit-actions-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 6px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #fff;
+  font-family: monospace;
+  cursor: pointer;
+}
+
+#unit-actions-button:hover {
+  background: #fff;
+  color: #111;
+}
