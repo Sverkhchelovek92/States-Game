@@ -1,4 +1,5 @@
 import { unitSelection } from './unitSelection.js'
+import { UNIT_TYPES } from './unitTypes.js'
 
 const panel = document.getElementById('unit-panel')
 
@@ -18,7 +19,7 @@ export function showUnitPanel() {
     return
   }
 
-  unitName.textContent = unit.type
+  unitName.textContent = UNIT_TYPES[unit.type].name
   unitMovement.textContent = `${unit.movement} / ${unit.maxMovement}`
 
   unitHealth.textContent = `${unit.health} / ${unit.maxHealth}`
