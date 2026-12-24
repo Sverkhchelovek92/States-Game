@@ -254,6 +254,10 @@ canvas {
   border-top: 1px solid #555;
 }
 
+.unit-building.hidden {
+  display: none;
+}
+
 #unit-actions-button {
   width: 100%;
   margin-top: 12px;
