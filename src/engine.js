@@ -25,6 +25,7 @@ import {
   hideCityPanel,
   refreshCityPanel,
 } from './cities/cityPanel.js'
+import { showUnitPanel, hideUnitPanel } from './units/unitPanel.js'
 import { toggleCityWorkedTile } from './cities/cityGrowth.js'
 import './ui/yieldLens.js'
 import './ui/zoomControl.js'
@@ -84,6 +85,7 @@ export const engine = {
         clearCitySelection()
         hideCityPanel()
         selectUnitUnderCursor()
+        showUnitPanel()
         return
       }
 
@@ -93,6 +95,7 @@ export const engine = {
 
       if (cityUnderCursor) {
         clearUnitSelection()
+        hideUnitPanel()
         clearSelection()
         selectCityUnderCursor()
         showCityPanel()
@@ -119,6 +122,7 @@ export const engine = {
       // Otherwise choose tile
       clearCitySelection()
       hideCityPanel()
+      hideUnitPanel()
       selectHoveredTile()
     })
 
@@ -131,6 +135,7 @@ export const engine = {
       clearUnitSelection()
       clearCitySelection()
       hideCityPanel()
+      hideUnitPanel()
     })
 
     window.addEventListener('keydown', (event) => {
@@ -147,6 +152,7 @@ export const engine = {
       if (event.code === 'Escape') {
         hideCityPanel()
         exitCityMode()
+        hideUnitPanel()
       }
     })
 
