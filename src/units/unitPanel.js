@@ -40,6 +40,9 @@ export function showUnitPanel() {
     unitBuilding.classList.add('hidden')
   }
 
+  renderUnitActions(unit)
+  actionsPanel.classList.add('hidden')
+
   panel.classList.remove('hidden')
 }
 
@@ -50,3 +53,15 @@ export function hideUnitPanel() {
 actionsButton.addEventListener('click', () => {
   actionsPanel.classList.toggle('hidden')
 })
+
+function renderUnitActions(unit) {
+  actionsPanel.innerHTML = ''
+
+  if (unit.type === 'worker') {
+    const buildFarmButton = document.createElement('button')
+
+    buildFarmButton.textContent = 'Build Farm'
+
+    actionsPanel.appendChild(buildFarmButton)
+  }
+}

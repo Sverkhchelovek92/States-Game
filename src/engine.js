@@ -64,7 +64,10 @@ export const engine = {
         return
       }
 
-      if (event.target.closest('#city-panel')) {
+      if (
+        event.target.closest('#city-panel') ||
+        event.target.closest('#unit-panel')
+      ) {
         return
       }
 
