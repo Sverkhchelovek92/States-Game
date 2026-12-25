@@ -1,5 +1,6 @@
 import { unitSelection } from './unitSelection.js'
 import { UNIT_TYPES } from './unitTypes.js'
+import { buildFarm } from './workerActions.js'
 
 const panel = document.getElementById('unit-panel')
 
@@ -60,8 +61,14 @@ function renderUnitActions(unit) {
   if (unit.type === 'worker') {
     const buildFarmButton = document.createElement('button')
 
+    actionsPanel.appendChild(buildFarmButton)
+
     buildFarmButton.textContent = 'Build Farm'
 
-    actionsPanel.appendChild(buildFarmButton)
+    buildFarmButton.addEventListener('click', () => {
+      buildFarm(unit)
+    })
+
+    // actionsPanel.appendChild(buildFarmButton)
   }
 }
