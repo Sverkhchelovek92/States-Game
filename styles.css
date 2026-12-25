@@ -273,3 +273,11 @@ canvas {
   background: #fff;
   color: #111;
 }
+
+.unit-actions {
+  margin-top: 8px;
+}
+
+.unit-actions.hidden {
+  display: none;
+}

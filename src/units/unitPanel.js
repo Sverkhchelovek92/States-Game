@@ -12,6 +12,9 @@ const unitBuildingName = document.getElementById('unit-building-name')
 const unitBuildingProgress = document.getElementById('unit-building-progress')
 const unitBuildingStatus = document.getElementById('unit-building-status')
 
+const actionsButton = document.getElementById('unit-actions-button')
+const actionsPanel = document.getElementById('unit-actions')
+
 export function showUnitPanel() {
   const unit = unitSelection.unit
 
@@ -43,3 +46,7 @@ export function showUnitPanel() {
 export function hideUnitPanel() {
   panel.classList.add('hidden')
 }
+
+actionsButton.addEventListener('click', () => {
+  actionsPanel.classList.toggle('hidden')
+})
